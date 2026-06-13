@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">     
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>حساب العملة</h1>
+    <div class="continer">
+
+<div  style="background: rgba(0, 128, 0, 0.983); display: grid; justify-self: center; margin-top: 40px;">
+<input type="number" placeholder=" بالسوري للدولار"  id="sapINPUT">
+<button onclick="changeSRYtodolar()">حول للدولار</button>
+<div id="changeSRYtodolarinner"></div>
+</div>
+
+<div  style="background: rgb(128, 0, 32); display: grid; justify-self: center;">
+<input type="number" placeholder=" بالتركي للسوري" id="trkINPUT">
+<button onclick="changetrktoTRK()">حول للسوري</button>
+<div  id="changeDOLARtoTRKinner"></div>
+</div>
+
+<div style="background: rgb(0, 235, 94); display: grid; justify-self: center;">
+<input type="number" placeholder=" بالدولار للسوري"       id="dolarINPUT">
+<button onclick="changeDOLARtoSRY()">حول للسوري</button>
+<div  id="changeDOLARtoSRYinner"></div>
+</div>
+<button style="height: 80px;display:flex;
+justify-self: center; width: 100px;
+margin-top: 50px; background: #702a2a;" id="deleteBTN">🗑️</button>
+</div>
+<style>
+        * {
+            margin: 0;
+            padding: 4px;
+            box-sizing: border-box;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+input{
+    outline: none;
+    border-color:none;
+}
+        body {
+            background: linear-gradient(145deg, #414141 0%, #2d2d2d 100%);
+            font-family: 'Inter', 'Cairo', 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .converter-card {
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+        .card-header {
+            background: #fef9f0;
+            padding: 1.6rem 1.8rem 1rem;
+            border-bottom: 1px solid #f0e4d0;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #e7e7e7;
+            letter-spacing: 3px;
+            margin-bottom: 0.3rem;
+            display: flex;
+            justify-self: center;
+            gap: 8px;
+        }
+
+        h1:before {
+            content: "💱";
+            font-size: 1.8rem;
+            font-weight: normal;
+        }
+
+        .subhead {
+            color: #5f6c7a;
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-top: 6px;
+            border-top: 1px dashed #e2d9cf;
+            display: inline-block;
+            padding-top: 8px;
+        }
+        .converters-panel {
+            padding: 1.5rem 1.8rem 1.8rem;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+        }
+
+        .convert-card {
+            background: #f9fbfd;
+            border-radius: 28px;
+            padding: 0.2rem 0.2rem 0.2rem 0.2rem;
+            transition: all 0.2s;
+            border: 1px solid #eef2f6;
+        }
+
+        .inner-convert {
+            background: white;
+            border-radius: 24px;
+            padding: 1rem 1.2rem 1.2rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .label-icon {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2c5a6e;
+            letter-spacing: -0.2px;
+        }
+
+        .label-icon span:first-child {
+            font-size: 1.3rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0 10px;
+        }
+
+        .input-group input {
+            flex: 2;
+            min-width: 140px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 60px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            font-family: 'Inter', 'Cairo', monospace;
+            font-weight: 500;
+            color: #1f2e3a;
+            transition: 0.2s;
+            outline: none;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .input-group input:focus {
+            border-color: #3b9bcb;
+            box-shadow: 0 0 0 3px rgba(59, 155, 203, 0.15);
+        }
+
+        .input-group input::placeholder {
+            color: #b9c4ce;
+            font-weight: 400;
+            font-size: 0.85rem;
+        }
+
+        button {
+            background: #eef3f8;
+            border: none;
+            border-radius: 60px;
+            padding: 12px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: 'Inter', 'Cairo', sans-serif;
+            color: #000000;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(2px);
+            border: 1px solid #dfe9ef;
+            justify-content: center;
+        }
+
+        button:hover {
+            background: #272727;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            color: #fff;
+        }
+
+        .result-box {
+            background: #f4f9fe;
+            border-radius: 24px;
+            padding: 12px 18px;
+            margin-top: 14px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1c4e66;
+            border-right: 4px solid #3b9bcb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            word-break: break-word;
+        }
+
+        .result-box span:first-child {
+            font-weight: 400;
+            color: #5f7f90;
+            font-size: 0.8rem;
+        }
+
+        .result-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            background: #ffffffb3;
+            padding: 3px 12px;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+            color: #166f8f;
+        }
+
+        /* زر الحذف الكبير */
+        .delete-area {
+            display: flex;
+            justify-content: center;
+            margin: 0 1.8rem 2rem 1.8rem;
+        }
+
+        .delete-btn {
+            background: #fef1ef;
+            border: 1px solid #fadbd7;
+            color: #b13e3e;
+            font-weight: 600;
+            padding: 14px 24px;
+            width: 100%;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1rem;
+            border-radius: 60px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.02);
+            transition: all 0.2s;
+        }
+
+
+        .footer-note {
+            background: #fafcfd;
+            padding: 0.9rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #8a9aa8;
+            border-top: 1px solid #edf2f6;
+            font-weight: 400;
+        }
+
+        /* صورة بصرية مساعدة */
+        @media (max-width: 480px) {
+            .converters-panel {
+                padding: 1.2rem;
+            }
+            .input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            button {
+                justify-content: start;
+            }
+            .result-value {
+                font-size: 1.1rem;
+            }
+        }
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+
+let sapINPUT=document.getElementById('sapINPUT')
+let trkINPUT=document.getElementById('trkINPUT')
+let dolarINPUT=document.getElementById('dolarINPUT')
+
+
+
+  async function   axiosAPIforDLR(){
+    try{
+    const response = await axios.get('https://open.er-api.com/v6/latest/USD')
+         const rates = response.data.rates;
+         usdToSCR = rates.SCR;
+         usdTotrk = rates.TRY;
+         usdToUSD = rates.USD;
+    }catch(error){
+        console.log(error)
+    }
+} 
+axiosAPIforDLR() 
+function changeDOLARtoSRY(){
+document.getElementById('changeDOLARtoSRYinner').innerHTML=
+Math.round(dolarINPUT.value*usdToSCR)
+   }
+
+////////////////////////////////////////////////////////
+  async function   axiosAPIforSRY(){
+    try{
+    const response = await axios.get('https://open.er-api.com/v6/latest/SCR')
+         const rates = response.data.rates;
+         usdToSCRaxiosAPIforSRY = rates.SCR;
+         usdTotrkaxiosAPIforSRY = rates.TRY;
+         usdToUSDaxiosAPIforSRY = rates.USD;
+    }catch(error){
+        console.log(error)
+    }
+}
+
+axiosAPIforSRY() 
+function changeSRYtodolar(){
+document.getElementById('changeSRYtodolarinner').innerHTML=
+Math.round(sapINPUT.value*usdToUSDaxiosAPIforSRY)}
+///////////////////////////////////////////////////////////////
+
+ async function   axiosAPIforTRK(){
+    try{
+    const response = await axios.get('https://open.er-api.com/v6/latest/TRY')
+         const rates = response.data.rates;
+         usdToSCRaxiosAPIforTRK = rates.SCR;
+         usdTotrkaxiosAPIforTRK = rates.TRY;
+         usdToUSDaxiosAPIforTRK = rates.USD;
+    }catch(error){
+        console.log(error)
+    }
+}
+
+axiosAPIforTRK()
+function changetrktoTRK(){
+document.getElementById('changeDOLARtoTRKinner').innerHTML=
+Math.round(trkINPUT.value*usdToSCRaxiosAPIforTRK)
+   }
+
+
+document.getElementById('deleteBTN').onclick=function(){
+document.getElementById('changeSRYtodolarinner').innerHTML=""  
+document.getElementById('changeDOLARtoTRKinner').innerHTML=""
+document.getElementById('changeDOLARtoSRYinner').innerHTML=""
+dolarINPUT.value=""
+trkINPUT.value=""
+sapINPUT.value=""
+}
+
+
+
+
+</script>
+</body>
+</html>
